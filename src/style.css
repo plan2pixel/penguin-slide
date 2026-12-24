@@ -93,3 +93,20 @@ h2 { margin: 0; font-size: 26px; font-weight: 900; color: var(--deep); }
   .tool { width: 54px; height: 44px; }
   .stars { font-size: 24px; }
 }
+
+/* ---------- Polish: touch feel ---------- */
+html { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; transition: transform 0.09s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.15s, box-shadow 0.15s, background-color 0.15s; }
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:active:not(:disabled) { transform: scale(0.95); }
+button:focus-visible, input:focus-visible { outline: 3px solid #ff9f1c; outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+canvas { touch-action: none; }
+.fx-wrap { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.fx-rip { position: absolute; border-radius: 50%; background: currentColor; opacity: 0.22; transform: scale(0); animation: fx-rip 0.5s ease-out forwards; }
+@keyframes fx-rip { to { transform: scale(1); opacity: 0; } }
+.overlay:not([hidden]) { animation: fx-fade 0.2s both; }
+.overlay:not([hidden]) .card, .overlay:not([hidden]) .sheet { animation: fx-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes fx-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes fx-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx-rip, .overlay, .overlay .card, .overlay .sheet { animation: none !important; } }
