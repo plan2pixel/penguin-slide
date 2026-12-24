@@ -1,0 +1,18 @@
+{
+  "name": "penguin-slide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Swipe and the penguin slides on the ice until it hits something. Land on the fish. Made for Tinkerbin.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "levels": "node --experimental-strip-types scripts/make-levels.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#cdeeff" />
+    <title>Penguin Slide</title>
+    <meta name="description" content="Swipe and the penguin slides on the ice until it hits something. Land on the fish." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <section id="game" class="screen game" hidden>
+      <header class="hud">
+        <button type="button" id="btn-levels" class="icon" aria-label="Levels">▦</button>
+        <div class="mid"><p id="h-level" class="h-level"></p><p id="h-moves" class="h-moves"></p></div>
+        <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+        <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+      </header>
+      <div class="stage"><canvas id="cv" aria-label="Ice rink. Swipe or use the arrow keys to slide the penguin."></canvas><p id="toast" class="toast" hidden></p></div>
+      <footer class="pad">
+        <button type="button" id="btn-undo" class="tool">↶<span>Undo</span></button>
+        <div class="arrows">
+          <button type="button" class="arr" data-d="3" aria-label="Slide left">◀</button>
+          <button type="button" class="arr" data-d="0" aria-label="Slide up">▲</button>
+          <button type="button" class="arr" data-d="2" aria-label="Slide down">▼</button>
+          <button type="button" class="arr" data-d="1" aria-label="Slide right">▶</button>
+        </div>
+        <button type="button" id="btn-reset" class="tool">↻<span>Restart</span></button>
+      </footer>
+      <div id="pause" class="overlay" hidden>
+        <div class="card small">
+          <h2>Paused</h2>
+          <button type="button" id="btn-resume" class="btn primary">Keep sliding</button>
+          <button type="button" id="btn-restart" class="btn">Restart level</button>
+          <button type="button" id="btn-quit" class="btn ghost">Level map</button>
+        </div>
+      </div>
+      <div id="win" class="overlay" hidden>
+        <div class="card">
+          <p class="kicker" id="w-kicker">Fish caught!</p>
+          <h2 id="w-title"></h2>
+          <p class="stars" id="w-stars"></p>
+          <dl class="stats">
+            <div><dt>Your moves</dt><dd id="w-moves"></dd></div>
+            <div><dt>Best possible</dt><dd id="w-par"></dd></div>
+            <div><dt>Stars so far</dt><dd id="w-total"></dd></div>
+          </dl>
+          <p id="w-tip" class="tip"></p>
+          <button type="button" id="btn-next" class="btn primary">Next level</button>
+          <button type="button" id="btn-again" class="btn">Play again</button>
+          <button type="button" id="btn-map" class="btn ghost">Level map</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="screen start">
+      <div class="card">
+        <p class="logo" aria-hidden="true">🐧</p>
+        <h1>Penguin Slide</h1>
+        <p class="sub">Swipe and the penguin slides across the ice until it bumps into something. There are no brakes! Land right on the fish.</p>
+        <button type="button" id="btn-play" class="btn primary">Play <small id="play-note"></small></button>
+        <button type="button" id="btn-open-map" class="btn">Level map</button>
+        <ul class="legend">
+          <li><i class="k rock"></i>Rocks stop you</li>
+          <li><i class="k crack"></i>Cracked ice breaks after one slide</li>
+          <li><i class="k ball"></i>Snowballs can be pushed</li>
+        </ul>
+        <button type="button" class="icon mute corner" aria-label="Sound on">🔊</button>
+      </div>
+    </section>
+
+    <section id="map" class="screen map" hidden>
+      <header class="map-head"><button type="button" id="btn-map-back" class="icon" aria-label="Back">←</button><h2>Level map</h2><p id="map-stars" class="map-stars"></p></header>
+      <div id="map-grid" class="map-grid"></div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
